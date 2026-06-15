@@ -1,0 +1,12 @@
+motor_driver:
+  ros__parameters:
+    i2c_address: 64        # 0x40
+    i2c_bus: 1
+    pwm_freq: 50
+    simulate: false        # set true to run without I2C hardware (e.g. on a laptop)
+    wheel_separation: 0.12 # m, measure your car's track width
+    max_linear_speed: 1.0  # m/s that maps to full motor duty
+    max_motor_duty: 4095
+    min_duty: 0            # raise to skip tiny duties that don't overcome stiction
+    cmd_timeout: 0.5       # s; motors stop if no cmd_vel within this window
+    cmd_vel_topic: cmd_vel
