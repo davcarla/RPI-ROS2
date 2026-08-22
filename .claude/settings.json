@@ -11,7 +11,18 @@
       "Bash(git branch *)",
       "Bash(git add *)",
       "Bash(git commit -q -m 'Initial commit: README and ROS2 .gitignore *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(git commit -q -m 'Add HARDWARE.md: Freenove Smart Car hardware reference for ROS2 port *)",
+      "Bash(python3 -m py_compile smartcar_driver/*.py launch/*.py setup.py)",
+      "Bash(ssh -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new ros2@10.10.50.79 'echo CONNECTED; . /etc/os-release; echo \"OS: $PRETTY_NAME\"; echo \"Arch: $\\(uname -m\\)\"; echo \"Kernel: $\\(uname -r\\)\"; locale | grep -i utf || true')",
+      "Bash(ssh -o BatchMode=yes -o ConnectTimeout=8 ros2@10.10.50.79 'echo CONNECTED; . /etc/os-release; echo \"OS: $PRETTY_NAME\"; echo \"Arch: $\\(uname -m\\)\"; echo \"Kernel: $\\(uname -r\\)\"; echo \"Cores: $\\(nproc\\)\"; free -h | awk \"/Mem:/{print \\\\\"RAM: \\\\\"\\\\$2}\"; locale | grep -i \"LANG=\" ')",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'sudo -n true 2>&1 && echo \"SUDO_NOPASSWD_OK\" || echo \"SUDO_NEEDS_PASSWORD\"')",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'sudo -n true 2>&1 && echo \"SUDO_NOPASSWD_OK\" || echo \"STILL_NEEDS_PASSWORD\"')",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'sudo apt-get update -qq 2>&1 | tail -5; echo \"---\"; apt-cache policy ros-jazzy-ros-base 2>/dev/null | head -3')",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'echo \"apt running: $\\(pgrep -f \"apt-get install\" >/dev/null && echo yes || echo no\\)\"; echo \"--- installed so far \\(dpkg count of ros-jazzy\\) ---\"; dpkg -l | grep -c ros-jazzy; echo \"--- log tail ---\"; tail -4 /tmp/ros2_install.log')",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'bash -lc \" *)",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'for i in $\\(seq 1 60\\); do if ! pgrep -f \"apt-get install\" >/dev/null; then echo \"APT_FINISHED after ~$\\(\\(i*10\\)\\)s\"; break; fi; sleep 10; done; echo \"exit tail:\"; tail -2 /tmp/ros2_install.log')",
+      "Bash(ssh -o BatchMode=yes ros2@10.10.50.79 'ps -eo pid,etimes,cmd | grep -iE \"apt|dpkg|unattended\" | grep -v grep')"
     ]
   }
 }
